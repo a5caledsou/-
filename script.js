@@ -1,21 +1,76 @@
-function calcBMI() {
-  let h = document.getElementById("height").value / 100;
-  let w = document.getElementById("weight").value;
+console.log("script.js loaded");
 
-  let bmi = w / (h * h);
+const nameGeneratorForm =
+  document.getElementById("name-generator-form");
 
-  let result = "";
+if (nameGeneratorForm) {
+  nameGeneratorForm.addEventListener("submit", function (event) {
+    event.preventDefault();
 
-  if (bmi < 18.5) {
-    result = "Underweight";
-  } else if (bmi < 25) {
-    result = "Normal";
-  } else if (bmi < 30) {
-    result = "Overweight";
-  } else {
-    result = "Obese";
-  }
+    const userName =
+      document.getElementById("user-name").value.trim();
 
-  document.getElementById("result").innerText =
-    "BMI: " + bmi.toFixed(2) + " (" + result + ")";
+    const season =
+      document.getElementById("season").value;
+
+    const personality =
+      document.getElementById("personality").value;
+
+    const result =
+      document.getElementById("name-result");
+
+    const familyNames = {
+      spring: ["桜井", "春川", "花村"],
+      summer: ["夏目", "海野", "青木"],
+      autumn: ["秋山", "楓谷", "月島"],
+      winter: ["冬木", "雪村", "白川"]
+    };
+
+    const givenNames = {
+      kind: ["優", "結衣", "心"],
+      energetic: ["陽斗", "光", "翔"],
+      calm: ["静", "凪", "蓮"],
+      creative: ["彩", "奏", "創"]
+    };
+
+    if (!userName || !season || !personality) {
+      result.textContent = "Please complete all fields.";
+      return;
+    }
+
+    const familyName =
+      familyNames[season][
+        Math.floor(Math.random() * familyNames[season].length)
+      ];
+
+    const givenName =
+      givenNames[personality][
+        Math.floor(
+          Math.random() * givenNames[personality].length
+        )
+      ];
+
+    result.innerHTML = `
+      <h3>Your Japanese Name</h3>
+      <p class="generated-name">
+        ${familyName} ${givenName}
+      </p>
+      <p>
+        ${userName}, this name was inspired by your
+        favorite season and personality!
+      </p>
+    `;
+  });
+}
+
+const contactForm =
+  document.getElementById("contact-form");
+
+if (contactForm) {
+  contactForm.addEventListener("submit", function (event) {
+    event.preventDefault();
+
+    alert("Thank you for your message!");
+    contactForm.reset();
+  });
 }

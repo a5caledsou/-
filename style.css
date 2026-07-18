@@ -1,36 +1,290 @@
+/* =========================
+   Base
+========================= */
+
 body {
-  font-family: Arial;
   margin: 0;
+  font-family: Arial, sans-serif;
+  background: #ffffff;
+  color: #004aad;
 }
 
-header, footer {
-  background: lightgray;
-  text-align: center;
-  padding: 10px;
+input,
+textarea,
+select,
+button {
+  font: inherit;
 }
+
+button {
+  border: 2px solid #004aad;
+  border-radius: 4px;
+  background: #fff234;
+  color: #004aad;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #004aad;
+  color: #ffffff;
+}
+
+
+/* =========================
+   Header
+========================= */
+
+header {
+  padding: 18px;
+  background: #004aad;
+  color: #ffffff;
+  text-align: center;
+}
+
+
+/* =========================
+   Navigation
+========================= */
 
 nav {
-  background: #ddd;
+  padding: 12px;
+  background: #fff234;
   text-align: center;
-  padding: 10px;
 }
 
 nav a {
-  margin: 10px;
+  margin: 0 12px;
+  color: #004aad;
+  font-weight: bold;
   text-decoration: none;
 }
 
-.container {
-  display: flex;
+nav a:hover {
+  text-decoration: underline;
 }
 
-.left, .right {
+
+/* =========================
+   Main Layout
+========================= */
+
+.container {
+  display: flex;
+  min-height: 500px;
+  background: #ffffff;
+  border-top: 4px solid #fff234;
+}
+
+.left,
+.right {
+  box-sizing: border-box;
   width: 20%;
-  background: #f0f0f0;
-  padding: 10px;
+  padding: 15px;
+  background: #ffffff;
+}
+
+.left {
+  border-right: 2px solid #004aad;
+}
+
+.right {
+  border-left: 2px solid #004aad;
 }
 
 main {
+  box-sizing: border-box;
   width: 60%;
+  padding: 20px;
+  background: #ffffff;
+}
+
+
+/* =========================
+   Homepage Image
+========================= */
+
+.profile-image {
+  display: block;
+  width: 250px;
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto 20px;
+}
+
+
+/* =========================
+   Useful Links
+========================= */
+
+.left a {
+  display: block;
+  margin-bottom: 10px;
+  color: #004aad;
+}
+
+
+/* =========================
+   Contact Form
+========================= */
+
+.form-group {
+  margin-bottom: 15px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 5px;
+  font-weight: bold;
+}
+
+.form-group input,
+.form-group textarea {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 8px;
+  border: 2px solid #004aad;
+  border-radius: 4px;
+  background: #ffffff;
+  color: #004aad;
+}
+
+.form-group textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+.right button {
+  width: 100%;
   padding: 10px;
+}
+
+
+/* =========================
+   Japanese Name Generator
+========================= */
+
+.generator-group {
+  margin-bottom: 15px;
+}
+
+.generator-group label {
+  display: block;
+  margin-bottom: 5px;
+  font-weight: bold;
+}
+
+.generator-group input,
+.generator-group select {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 8px;
+  border: 2px solid #004aad;
+  border-radius: 4px;
+  background: #ffffff;
+  color: #004aad;
+}
+
+#name-generator-form button {
+  width: 100%;
+  padding: 10px;
+}
+
+#name-result {
+  margin-top: 20px;
+  padding: 15px;
+  border: 2px solid #004aad;
+  border-radius: 4px;
+  background: #fff234;
+  color: #004aad;
+  text-align: center;
+}
+
+.generated-name {
+  margin: 10px 0;
+  font-size: 28px;
+  font-weight: bold;
+}
+
+
+/* =========================
+   Portfolio Table
+========================= */
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 10px;
+  border: 2px solid #004aad;
+  text-align: left;
+}
+
+th {
+  background: #fff234;
+  color: #004aad;
+}
+
+
+/* =========================
+   Footer
+========================= */
+
+footer {
+  padding: 15px;
+  background: #004aad;
+  color: #ffffff;
+  text-align: center;
+}
+
+footer p {
+  margin: 5px 0;
+}
+
+footer a {
+  color: #fff234;
+  font-weight: bold;
+}
+
+footer a:hover {
+  text-decoration: none;
+}
+
+
+/* =========================
+   Responsive Design
+========================= */
+
+@media (max-width: 768px) {
+  nav a {
+    display: inline-block;
+    margin: 5px 8px;
+  }
+
+  .container {
+    flex-direction: column;
+  }
+
+  .left,
+  main,
+  .right {
+    width: 100%;
+  }
+
+  .left {
+    border-right: none;
+    border-bottom: 2px solid #004aad;
+  }
+
+  .right {
+    border-left: none;
+    border-top: 2px solid #004aad;
+  }
+
+  .profile-image {
+    width: 180px;
+  }
 }
