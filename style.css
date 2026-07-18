@@ -1,0 +1,36 @@
+body {
+  font-family: Arial;
+  margin: 0;
+}
+
+header, footer {
+  background: lightgray;
+  text-align: center;
+  padding: 10px;
+}
+
+nav {
+  background: #ddd;
+  text-align: center;
+  padding: 10px;
+}
+
+nav a {
+  margin: 10px;
+  text-decoration: none;
+}
+
+.container {
+  display: flex;
+}
+
+.left, .right {
+  width: 20%;
+  background: #f0f0f0;
+  padding: 10px;
+}
+
+main {
+  width: 60%;
+  padding: 10px;
+}
